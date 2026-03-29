@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game: Phân loại Dữ liệu & Thông tin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Trò chơi phân loại kiến thức về dữ liệu và thông tin dành cho học sinh lớp 10.">
+</head>
+<body>
+    <!-- Main Menu Screen -->
+    <div id="menu-screen" class="screen active">
+        <header>
+            <h1 class="logo-large">DATA OR INFO?</h1>
+            <p class="subtitle">Thử thách Tin học lớp 10</p>
+        </header>
+        <div class="menu-actions">
+            <button class="btn-primary" onclick="startGame()">BẮT ĐẦU CHƠI</button>
+            <button class="btn-secondary" onclick="showInstructions()">HƯỚNG DẪN</button>
+        </div>
+        <footer class="menu-footer">
+            <p>© 2026 - Giáo dục số</p>
+        </footer>
+    </div>
+
+    <!-- Instructions Screen -->
+    <div id="instructions-screen" class="screen">
+        <div class="instructions-content">
+            <h2>HƯỚNG DẪN CHƠI</h2>
+            <div class="guide-item">
+                <span class="guide-icon">📦</span>
+                <p><strong>Dữ liệu (Data):</strong> Là các con số, văn bản, hình ảnh, âm thanh rời rạc, chưa được xử lý.</p>
+            </div>
+            <div class="guide-item">
+                <span class="guide-icon">💡</span>
+                <p><strong>Thông tin (Info):</strong> Là ý nghĩa rút ra từ dữ liệu sau khi đã được xử lý và phân tích.</p>
+            </div>
+            <div class="guide-item">
+                <span class="guide-icon">👉</span>
+                <p>Nhiệm vụ: Nhấn vào đúng thùng chứa để phân loại thẻ ở giữa. Sai 3 lần sẽ bị loại!</p>
+            </div>
+            <button class="btn-secondary" onclick="showMenu()">QUAY LẠI</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div id="game-container">
+            <header>
+                <h1>DATA OR INFO?</h1>
+                <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Phòng chơi số #1</p>
+            </header>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">ĐIỂM SỐ</span>
+                    <span class="stat-value" id="score">00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">CƠ HỘI</span>
+                    <div class="lives-container" id="lives">❤️❤️❤️</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">TIẾN ĐỘ</span>
+                    <span class="stat-value" id="progress">1 / 15</span>
+                </div>
+            </div>
+
+            <div id="stage">
+                <div id="card" class="item-card card-enter">
+                    Đang tải...
+                </div>
+            </div>
+
+            <div class="bins-container">
+                <div class="bin bin-data" onclick="classify('data')">
+                    <div class="bin-icon">📦</div>
+                    <span class="bin-label">DỮ LIỆU</span>
+                </div>
+                <div class="bin bin-info" onclick="classify('info')">
+                    <div class="bin-icon">💡</div>
+                    <span class="bin-label">THÔNG TIN</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Overlay -->
+    <div id="overlay" class="overlay">
+        <div class="overlay-content">
+            <h2 id="result-title">KẾT QUẢ</h2>
+            <div class="final-score" id="final-score">0</div>
+            <p id="result-message" style="margin-bottom: 2rem; color: var(--text-muted);">Bạn đã hoàn thành thử thách.</p>
+            <div class="overlay-actions" style="display: flex; gap: 1rem; flex-direction: column;">
+                <button class="btn-primary" onclick="startGame()">CHƠI LẠI</button>
+                <button class="btn-secondary" onclick="showMenu()">VỀ MENU CHÍNH</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
